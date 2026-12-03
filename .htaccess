@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config|db|bootstrap|workflows|setup|migrate|reconcile_payments|booking_sms|send_booking_sms|payment_gateway|payment_config|payment\.local|payment\.example)\.php$|\.(sql|md|log|ini|env)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,4 @@
+/tests/artifacts/
+/tests/*.log
+/config.local.php
+/payment.local.php

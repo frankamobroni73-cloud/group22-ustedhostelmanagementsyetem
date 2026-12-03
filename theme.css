@@ -1,0 +1,111 @@
+/* Workspace palette inspired by the university's burgundy and gold branding. */
+.workspace-page {
+    --wine: #701c3b;
+    --wine-dark: #431329;
+    --gold: #e6b953;
+    --ink: #283443;
+    color: var(--ink);
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top left, #f5e3d7 0, transparent 48%),
+                radial-gradient(ellipse at bottom right, #dcece6 0, transparent 50%), #f8f5ef;
+}
+.workspace-page .dashboard { max-width: 1200px; padding-top: 28px; }
+.workspace-page .topbar {
+    background: linear-gradient(115deg, var(--wine-dark), var(--wine) 72%, #8e3650);
+    border: 1px solid #8b3a54;
+    border-bottom: 4px solid var(--gold);
+    border-radius: 20px;
+    padding: 26px 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 30px #531b2920;
+    color: #fff;
+}
+.workspace-page .topbar .brand { color: #fff; }
+.workspace-page .topbar .brand span { color: #f7d991; }
+.workspace-page .topbar .secondary {
+    background: #fff4d7;
+    border: 1px solid #f2d894;
+    color: #54162e;
+    box-shadow: 0 3px 8px #300b201a;
+}
+.workspace-page .topbar .secondary:hover { background: #ffe6a8; }
+.workspace-page .topbar > a:not(.brand) { color: #fff4d7; }
+.workspace-page .admin-logo { padding: 4px; border-radius: 10px; }
+.workspace-page .nav {
+    background: #ffffffea;
+    border: 1px solid #e6ded7;
+    border-radius: 14px;
+    padding: 10px;
+    margin: 0 0 34px;
+    box-shadow: 0 4px 16px #472b1910;
+}
+.workspace-page .nav a { color: #5b4350; border: 1px solid transparent; }
+.workspace-page .nav a:hover { background: #f9eee8; color: var(--wine); }
+.workspace-page .nav a[aria-current="page"] {
+    color: #fff;
+    background: var(--wine);
+    border-color: var(--wine);
+    box-shadow: inset 0 -3px 0 var(--gold);
+}
+.workspace-page main > .eyebrow { color: #7b3a50; }
+.workspace-page main > h1 {
+    color: var(--wine-dark);
+    border-left: 5px solid #d4a13b;
+    padding-left: 18px;
+    font-size: clamp(29px, 3.5vw, 42px);
+}
+.workspace-page .card {
+    background: #fffefa;
+    border: 1px solid #e7ded5;
+    border-top: 4px solid #a4556c;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #5131280a;
+}
+.workspace-page .card:nth-child(3n + 2) { border-top-color: #cca03c; }
+.workspace-page .card:nth-child(3n) { border-top-color: #448775; }
+.workspace-page .card h2, .workspace-page .card h3 { color: #51243a; }
+.workspace-page .card .eyebrow { color: #7e4056; }
+.workspace-page .stats .card { background: linear-gradient(145deg, #fffefa, #f8eaf0); }
+.workspace-page .stats .card:nth-child(3n + 2) { background: linear-gradient(145deg, #fffefa, #fff2d3); }
+.workspace-page .stats .card:nth-child(3n) { background: linear-gradient(145deg, #fffefa, #e7f4ed); }
+.workspace-page .stats strong { color: var(--wine-dark); }
+.workspace-page button:not(.secondary), .workspace-page .button:not(.secondary) {
+    background: var(--wine);
+    color: #fff;
+    box-shadow: 0 3px 8px #701c3b16;
+}
+.workspace-page button:not(.secondary):hover, .workspace-page .button:not(.secondary):hover { background: #53142d; }
+.workspace-page .secondary { background: #eee6ef; color: #61304f; }
+.workspace-page .secondary:hover { background: #e4d5e5; }
+.workspace-page .badge { background: #fbefcf; color: #634818; border: 1px solid #e8d5a2; }
+.workspace-page .filters {
+    padding: 18px 22px;
+    background: #ffffffba;
+    border: 1px solid #e5dcd2;
+    border-radius: 14px;
+}
+.workspace-page .filters label { margin-top: 0; }
+.workspace-page input, .workspace-page select, .workspace-page textarea { border-color: #cfc4c6; }
+.workspace-page .empty { background: #fff9eb; border-color: #cbb578; color: #655138; }
+.workspace-page .table-wrap { background: #fffefa; border-color: #e6d9d4; box-shadow: 0 5px 20px #5131280a; }
+.workspace-page th { background: #f0e4e9; color: #57243b; }
+.workspace-page tbody tr:nth-child(even) { background: #fbf7f2; }
+.workspace-page .site-footer { border-color: #d6c5bb; color: #685360; }
+@media (max-width: 600px) {
+    .workspace-page .dashboard { padding: 16px; }
+    .workspace-page .topbar { padding: 20px; border-radius: 16px; gap: 16px; }
+    .workspace-page .topbar .brand { font-size: 21px; }
+    .workspace-page .brand span { letter-spacing: 1.5px; }
+    .workspace-page .nav { padding: 7px; margin-bottom: 26px; }
+    .workspace-page .nav a { padding: 10px; font-size: 13px; }
+    .workspace-page main > h1 { padding-left: 13px; }
+    .workspace-page .filters { padding: 18px; }
+    .workspace-page .topbar .brand-with-logo { gap: 10px; }
+    .workspace-page .admin-logo { width: 64px; height: 43px; }
+}
+@media print {
+    .workspace-page { background: #fff; }
+    .workspace-page .topbar { background: #fff; color: #222; box-shadow: none; }
+    .workspace-page .topbar .brand, .workspace-page .topbar .brand span { color: #222; }
+    .workspace-page .card { background: #fff; box-shadow: none; }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostelHub presentation</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #101b25; color: #f5f1e8; font: 1rem/1.5 system-ui, sans-serif; }
+.slide { padding: clamp(1.4rem, 8vw, 8rem); min-height: 86vh; border-top: 12px solid #79d6af; }
+.slide p { color: #a9e9cc; font-weight: 600; }
+h1, h2 { max-width: 18ch; margin: 0 0 .5em; font-size: clamp(2.4rem, 7vw, 6.3rem); line-height: 1.08; }
+ul { max-width: 44ch; padding-left: 1.2em; font-size: clamp(1.15rem, 2.5vw, 2rem); }
+li + li { margin-top: .4em; }
+nav { padding: .75rem 5vw; display: flex; align-items: center; gap: 1rem; }
+button { font: inherit; padding: .5em 1em; color: #101b25; background: #a9e9cc; border: 0; border-radius: .3em; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+@media print {
+  @page { size: landscape; margin: 0; }
+  body { background: white; color: #101b25; }
+  .slide, .slide[hidden] { display: block; min-height: 0; break-after: page; padding: 1in; }
+  .slide:last-of-type { break-after: auto; }
+  .slide p { color: #176042; }
+  nav { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="slide" aria-labelledby="slide-1">
+  <p>USTED Hostel Management System</p>
+  <h1 id="slide-1">HostelHub</h1>
+  <ul>
+    <li>Software Engineering · BSc Information Technology · Level 300</li>
+    <li>A single place to find rooms, request a bed and track the allocation.</li>
+  </ul>
+</section>
+<section class="slide" aria-labelledby="slide-2">
+  <p>Project scope</p>
+  <h2 id="slide-2">What the system does</h2>
+  <ul>
+    <li>Student registration and sign-in</li>
+    <li>Hostel and room discovery</li>
+    <li>Booking requests and status tracking</li>
+    <li>Payments and confirmations</li>
+    <li>Hostel, room and booking administration</li>
+  </ul>
+</section>
+<section class="slide" aria-labelledby="slide-3">
+  <p>Student demonstration</p>
+  <h2 id="slide-3">Request a room</h2>
+  <ul>
+    <li>Filter by hostel and compare room prices and available spaces.</li>
+    <li>Request a bed space and open Bookings.</li>
+    <li>A pending request already reserves one space.</li>
+  </ul>
+</section>
+<section class="slide" aria-labelledby="slide-4">
+  <p>Administrator demonstration</p>
+  <h2 id="slide-4">Review the request</h2>
+  <ul>
+    <li>Open Bookings in the administrator session.</li>
+    <li>Confirm the student's request.</li>
+    <li>Show room capacity and status under Manage.</li>
+  </ul>
+</section>
+<section class="slide" aria-labelledby="slide-5">
+  <p>External service demonstration</p>
+  <h2 id="slide-5">Verify a payment</h2>
+  <ul>
+    <li>Open Payments after the booking is confirmed.</li>
+    <li>Use Paystack test checkout when configured.</li>
+    <li>The server verifies the payment before recording success.</li>
+  </ul>
+</section>
+<section class="slide" aria-labelledby="slide-6">
+  <p>Design</p>
+  <h2 id="slide-6">How the system works</h2>
+  <ul>
+    <li>Browser → PHP → MariaDB/MySQL</li>
+    <li>A database transaction locks the relevant records before checking capacity.</li>
+    <li>Paystack handles checkout. A verified payment can queue a Hubtel SMS.</li>
+  </ul>
+</section>
+<section class="slide" aria-labelledby="slide-7">
+  <p>Test results</p>
+  <h2 id="slide-7">What we verified</h2>
+  <ul>
+    <li>58 automated HTTP and booking checks passed.</li>
+    <li>55 automated payment, refund and SMS checks passed with simulated responses.</li>
+    <li>Two competing requests for the last space resulted in one successful booking.</li>
+  </ul>
+</section>
+<section class="slide" aria-labelledby="slide-8">
+  <p>Project close</p>
+  <h2 id="slide-8">Delivery and next steps</h2>
+  <ul>
+    <li>The package includes the SRS, UML, test plan, risks and sprint plans.</li>
+    <li>Validate a real sandbox checkout and complete the team’s submission evidence.</li>
+    <li>Questions</li>
+  </ul>
+</section>
+</main>
+<nav hidden aria-label="Presentation controls">
+  <button type="button" id="previous">Previous</button>
+  <span id="position" aria-live="polite"></span>
+  <button type="button" id="next">Next</button>
+</nav>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const position = document.querySelector('#position');
+let current = 0;
+
+function showSlide(index) {
+  current = Math.min(Math.max(index, 0), slides.length - 1);
+  slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== current; });
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  position.textContent = (current + 1) + ' / ' + slides.length;
+}
+
+previous.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') showSlide(current - 1);
+  if (event.key === 'ArrowRight') showSlide(current + 1);
+});
+document.querySelector('nav').hidden = false;
+showSlide(0);
+</script>
+</body>
+</html>
